@@ -1,0 +1,707 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Inter";
+      src: url("assets/fonts/Inter-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Inter";
+      src: url("assets/fonts/Inter-Medium.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Inter";
+      src: url("assets/fonts/Inter-SemiBold.woff2") format("woff2");
+      font-weight: 600;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("assets/fonts/JetBrainsMono-Medium.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+      font-display: block;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: Inter, sans-serif;
+      color: #f4efe6;
+    }
+
+    [id="f01-stage"] {
+      position: absolute;
+      inset: 0;
+    }
+
+    [id="f01-paper"] {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #1a2230 0%, #101020 55%, #1c1412 100%);
+    }
+
+    [id="f01-hills"] {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 48%;
+    }
+
+    [id="f01-sun"] {
+      position: absolute;
+      left: 50%;
+      top: 22%;
+      width: 220px;
+      height: 220px;
+      margin-left: -110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #f4efe6 0%, #ec9d81 42%, #e07050 70%, transparent 71%);
+      opacity: 0.92;
+    }
+
+    [id="f01-calendar"] {
+      position: absolute;
+      inset: 0;
+      background: #f4efe6;
+      color: #101020;
+      display: flex;
+      flex-direction: column;
+      padding: 56px 72px 0;
+      box-sizing: border-box;
+    }
+
+    [id="f01-cal-top"] {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 8px 8px 28px;
+    }
+
+    [id="f01-cal-title"] {
+      font-size: 64px;
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    [id="f01-cal-mark"] {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #9a3d26;
+    }
+
+    [id="f01-cal-week"] {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      padding: 0 8px 12px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #10102099;
+    }
+
+    [id="f01-cal-grid"] {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      grid-template-rows: repeat(5, 96px);
+      gap: 6px;
+    }
+
+    .a01-day {
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      background: #f9ded4;
+      color: #101020;
+    }
+
+    .a01-day.is-empty {
+      background: transparent;
+    }
+
+    .a01-day.is-today {
+      background: #e07050;
+      color: #f4efe6;
+    }
+
+    [id="f01-menubar"] {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 36px;
+      background: #1c1c1ee6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px 0 14px;
+      box-sizing: border-box;
+      z-index: 8;
+    }
+
+    [id="f01-apple"] {
+      width: 14px;
+      height: 16px;
+      fill: #f4efe6;
+    }
+
+    [id="f01-menus"] {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    [id="f01-right"] {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    [id="f01-icon"] {
+      display: block;
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+    }
+
+    [id="f01-menu"] {
+      position: absolute;
+      left: 1456px;
+      top: 40px;
+      width: 248px;
+      padding: 6px 0;
+      background: #2c2c2ee8;
+      border: 1px solid #ffffff14;
+      border-radius: 10px;
+      box-shadow: 0 18px 40px #00000066;
+      z-index: 9;
+    }
+
+    .a01-item {
+      height: 30px;
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #f4efe6;
+    }
+
+    [id="f01-add-item"] {
+      background: #0055d4;
+      color: #ffffff;
+    }
+
+    .a01-sep {
+      height: 1px;
+      margin: 5px 10px;
+      background: #ffffff18;
+    }
+
+    [id="f01-sheet"] {
+      position: absolute;
+      left: 700px;
+      top: 148px;
+      width: 520px;
+      height: 268px;
+      background: #2c2c2e;
+      border: 1px solid #ffffff14;
+      border-radius: 12px;
+      box-shadow: 0 28px 64px #00000073;
+      z-index: 10;
+      overflow: hidden;
+    }
+
+    [id="f01-sheet-bar"] {
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      background: #3a3a3c;
+      color: #f4efe6;
+    }
+
+    [id="f01-sheet-body"] {
+      padding: 28px 28px 0;
+    }
+
+    [id="f01-label"] {
+      font-size: 12px;
+      font-weight: 500;
+      color: #f4efe6aa;
+      margin-bottom: 8px;
+    }
+
+    [id="f01-field"] {
+      height: 40px;
+      border-radius: 8px;
+      background: #1c1c1e;
+      border: 1px solid #0a84ff;
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 15px;
+      font-weight: 500;
+      color: #f4efe6;
+      box-sizing: border-box;
+    }
+
+    [id="f01-caret"] {
+      display: inline-block;
+      width: 2px;
+      height: 18px;
+      margin-left: 1px;
+      background: #0a84ff;
+      vertical-align: middle;
+    }
+
+    [id="f01-actions"] {
+      position: absolute;
+      right: 20px;
+      bottom: 18px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .a01-btn {
+      height: 28px;
+      padding: 0 14px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    [id="f01-cancel"] {
+      background: #48484a;
+      color: #f4efe6;
+    }
+
+    [id="f01-add-btn"] {
+      background: #0055d4;
+      color: #ffffff;
+    }
+
+    [id="f01-finder"] {
+      position: absolute;
+      left: 1120px;
+      top: 292px;
+      width: 620px;
+      height: 520px;
+      background: #2c2c2e;
+      border-radius: 12px;
+      box-shadow: 0 28px 70px #00000080;
+      overflow: hidden;
+      z-index: 6;
+    }
+
+    [id="f01-finder-bar"] {
+      height: 44px;
+      background: #3a3a3c;
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      gap: 8px;
+    }
+
+    .a01-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    [id="f01-finder-title"] {
+      flex: 1;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: #f4efe6cc;
+    }
+
+    [id="f01-files"] {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px 12px;
+      padding: 36px 28px;
+    }
+
+    .a01-file {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #f4efe6;
+    }
+
+    .a01-folder {
+      width: 72px;
+      height: 56px;
+      border-radius: 6px 6px 8px 8px;
+      background: linear-gradient(180deg, #7eb6ff 0%, #4f8fe8 100%);
+    }
+
+    [id="f01-cursor"] {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 28px;
+      height: 36px;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .a01-ripple {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      margin-left: -22px;
+      margin-top: -22px;
+      border-radius: 50%;
+      border: 2px solid #e07050;
+      z-index: 19;
+      pointer-events: none;
+    }
+
+    [id="f01-r1a"],
+    [id="f01-r1b"] {
+      left: 1657px;
+      top: 18px;
+    }
+
+    [id="f01-r2a"],
+    [id="f01-r2b"] {
+      left: 1580px;
+      top: 127px;
+    }
+
+    [id="f01-r3a"],
+    [id="f01-r3b"] {
+      left: 1168px;
+      top: 396px;
+    }
+  </style>
+
+  <div
+    id="root"
+    data-composition-id="01-add-a-site"
+    data-width="1920"
+    data-height="1080" data-duration="8.4"
+  >
+    <div
+      id="f01-stage"
+      class="clip"
+      data-start="0"
+      data-duration="8.4"
+      data-track-index="0"
+    >
+      <div id="f01-paper">
+        <div id="f01-sun"></div>
+        <svg id="f01-hills" viewBox="0 0 1920 520" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 320 C 280 210, 520 390, 820 250 C 1080 140, 1280 280, 1540 190 C 1720 130, 1840 210, 1920 170 L 1920 520 L 0 520 Z" fill="#ec9d81"></path>
+          <path d="M0 390 C 340 300, 640 460, 980 340 C 1260 240, 1500 380, 1920 300 L 1920 520 L 0 520 Z" fill="#f4efe6"></path>
+        </svg>
+      </div>
+
+      <div id="f01-calendar" data-layout-allow-occlusion>
+        <div id="f01-cal-top">
+          <div id="f01-cal-title">September 2026</div>
+          <div id="f01-cal-mark">✱ Today</div>
+        </div>
+        <div id="f01-cal-week">
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+        <div id="f01-cal-grid">
+          <div class="a01-day is-empty"></div>
+          <div class="a01-day is-empty"></div>
+          <div class="a01-day">1</div>
+          <div class="a01-day">2</div>
+          <div class="a01-day">3</div>
+          <div class="a01-day">4</div>
+          <div class="a01-day">5</div>
+          <div class="a01-day">6</div>
+          <div class="a01-day">7</div>
+          <div class="a01-day">8</div>
+          <div class="a01-day">9</div>
+          <div class="a01-day">10</div>
+          <div class="a01-day">11</div>
+          <div class="a01-day">12</div>
+          <div class="a01-day">13</div>
+          <div class="a01-day">14</div>
+          <div class="a01-day">15</div>
+          <div class="a01-day">16</div>
+          <div class="a01-day">17</div>
+          <div class="a01-day">18</div>
+          <div class="a01-day is-today">19</div>
+          <div class="a01-day">20</div>
+          <div class="a01-day">21</div>
+          <div class="a01-day">22</div>
+          <div class="a01-day">23</div>
+          <div class="a01-day">24</div>
+          <div class="a01-day">25</div>
+          <div class="a01-day">26</div>
+          <div class="a01-day">27</div>
+          <div class="a01-day">28</div>
+          <div class="a01-day">29</div>
+          <div class="a01-day">30</div>
+        </div>
+      </div>
+
+      <div id="f01-menubar">
+        <div id="f01-menus">
+          <svg id="f01-apple" viewBox="0 0 14 17" aria-hidden="true">
+            <path d="M11.3 8.6c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.7-1.3-.1-2.6.8-3.3.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.9-2.2.9-1.3 1.3-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.8zM9.4 2.7c.6-.8 1.1-1.9.9-3-1 .1-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.2-.6 2.9-1.4z"></path>
+          </svg>
+          <span>Finder</span>
+          <span>File</span>
+          <span>Edit</span>
+          <span>View</span>
+          <span>Go</span>
+        </div>
+        <div id="f01-right">
+          <img id="f01-icon" src="assets/webpaper-icon.png" width="18" height="18" alt="">
+          <span>Sat 11:03</span>
+        </div>
+      </div>
+
+      <div id="f01-menu">
+        <div class="a01-item">Reload</div>
+        <div class="a01-item">Browsing Mode</div>
+        <div class="a01-sep"></div>
+        <div class="a01-item" id="f01-add-item">Add Website…</div>
+        <div class="a01-item">Websites…</div>
+      </div>
+
+      <div id="f01-sheet">
+        <div id="f01-sheet-bar">Add Website</div>
+        <div id="f01-sheet-body">
+          <div id="f01-label">URL</div>
+          <div id="f01-field">
+            <span id="f01-url"></span><span id="f01-caret"></span>
+          </div>
+        </div>
+        <div id="f01-actions">
+          <div class="a01-btn" id="f01-cancel">Cancel</div>
+          <div class="a01-btn" id="f01-add-btn">Add</div>
+        </div>
+      </div>
+
+      <div id="f01-finder">
+        <div id="f01-finder-bar">
+          <div class="a01-dot" style="background:#ff5f57"></div>
+          <div class="a01-dot" style="background:#febc2e"></div>
+          <div class="a01-dot" style="background:#28c840"></div>
+          <div id="f01-finder-title">Documents</div>
+        </div>
+        <div id="f01-files">
+          <div class="a01-file"><div class="a01-folder"></div><span>Projects</span></div>
+          <div class="a01-file"><div class="a01-folder"></div><span>Notes</span></div>
+          <div class="a01-file"><div class="a01-folder"></div><span>Photos</span></div>
+        </div>
+      </div>
+
+      <div class="a01-ripple" id="f01-r1a"></div>
+      <div class="a01-ripple" id="f01-r1b"></div>
+      <div class="a01-ripple" id="f01-r2a"></div>
+      <div class="a01-ripple" id="f01-r2b"></div>
+      <div class="a01-ripple" id="f01-r3a"></div>
+      <div class="a01-ripple" id="f01-r3b"></div>
+
+      <svg id="f01-cursor" viewBox="0 0 28 36" aria-hidden="true">
+        <path d="M4 2 L4 28 L10.2 22.6 L15.2 33.6 L19.4 31.8 L14.2 20.6 L22 20.6 Z" fill="#f4efe6" stroke="#101020" stroke-width="1.4" stroke-linejoin="round"></path>
+      </svg>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const cursor = document.getElementById("f01-cursor");
+    const menu = document.getElementById("f01-menu");
+    const sheet = document.getElementById("f01-sheet");
+    const calendar = document.getElementById("f01-calendar");
+    const finder = document.getElementById("f01-finder");
+    const paper = document.getElementById("f01-paper");
+    const urlEl = document.getElementById("f01-url");
+    const caret = document.getElementById("f01-caret");
+    const addItem = document.getElementById("f01-add-item");
+    const addBtn = document.getElementById("f01-add-btn");
+    const icon = document.getElementById("f01-icon");
+    const r1 = [
+      document.getElementById("f01-r1a"),
+      document.getElementById("f01-r1b"),
+    ];
+    const r2 = [
+      document.getElementById("f01-r2a"),
+      document.getElementById("f01-r2b"),
+    ];
+    const r3 = [
+      document.getElementById("f01-r3a"),
+      document.getElementById("f01-r3b"),
+    ];
+    const URL = "https://calendar.example";
+
+    gsap.set([menu, sheet, calendar, finder], { opacity: 0 });
+    gsap.set(menu, { y: -10 });
+    gsap.set(sheet, { scale: 0.92 });
+    gsap.set(finder, { x: 80 });
+    gsap.set(cursor, { x: 1288, y: 590, scale: 1 });
+    gsap.set([r1, r2, r3].flat(), { scale: 0, opacity: 0 });
+    gsap.set(caret, { opacity: 0 });
+    tl.set(cursor, { x: 1288, y: 590, scale: 1 }, 0);
+
+    tl.fromTo(
+      cursor,
+      { x: 1288, y: 590 },
+      { x: 1644, y: 6, duration: 1.15, ease: "power3.inOut", immediateRender: false },
+      0.18,
+    );
+    tl.fromTo(
+      icon,
+      { scale: 1 },
+      { scale: 0.88, duration: 0.08, ease: "power2.in", yoyo: true, repeat: 1 },
+      1.36,
+    );
+    tl.fromTo(
+      cursor,
+      { scale: 1 },
+      { scale: 0.86, duration: 0.08, ease: "power2.in", yoyo: true, repeat: 1, immediateRender: false },
+      1.36,
+    );
+    tl.set(r1, { opacity: 1 }, 1.42);
+    tl.fromTo(
+      r1,
+      { scale: 0.2, opacity: 0.9 },
+      { scale: 1.8, opacity: 0, duration: 0.42, ease: "power2.out", stagger: 0.06 },
+      1.42,
+    );
+    tl.fromTo(
+      menu,
+      { opacity: 0, y: -10 },
+      { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" },
+      1.5,
+    );
+
+    tl.fromTo(
+      cursor,
+      { x: 1644, y: 6 },
+      { x: 1566, y: 114, duration: 0.55, ease: "power3.inOut", immediateRender: false },
+      2.05,
+    );
+    tl.fromTo(
+      addItem,
+      { scale: 1 },
+      { scale: 0.97, duration: 0.08, ease: "power2.in", yoyo: true, repeat: 1 },
+      2.62,
+    );
+    tl.fromTo(
+      cursor,
+      { scale: 1 },
+      { scale: 0.86, duration: 0.08, ease: "power2.in", yoyo: true, repeat: 1, immediateRender: false },
+      2.62,
+    );
+    tl.set(r2, { opacity: 1 }, 2.68);
+    tl.fromTo(
+      r2,
+      { scale: 0.2, opacity: 0.9 },
+      { scale: 1.8, opacity: 0, duration: 0.4, ease: "power2.out", stagger: 0.06 },
+      2.68,
+    );
+    tl.to(menu, { opacity: 0, duration: 0.16, ease: "power2.out" }, 2.78);
+    tl.fromTo(
+      sheet,
+      { opacity: 0, scale: 0.92 },
+      { opacity: 1, scale: 1, duration: 0.34, ease: "power3.out" },
+      2.86,
+    );
+    tl.set(caret, { opacity: 1 }, 3.12);
+
+    const type = { i: 0 };
+    tl.fromTo(
+      type,
+      { i: 0 },
+      {
+        i: URL.length,
+        duration: 1.12,
+        ease: "none",
+        onUpdate() {
+          urlEl.textContent = URL.slice(0, Math.round(type.i));
+        },
+      },
+      3.14,
+    );
+
+    tl.fromTo(
+      cursor,
+      { x: 1566, y: 114 },
+      { x: 1154, y: 382, duration: 0.42, ease: "power3.inOut", immediateRender: false },
+      4.3,
+    );
+    tl.fromTo(
+      addBtn,
+      { scale: 1 },
+      { scale: 0.94, duration: 0.08, ease: "power2.in", yoyo: true, repeat: 1 },
+      4.74,
+    );
+    tl.fromTo(
+      cursor,
+      { scale: 1 },
+      { scale: 0.86, duration: 0.08, ease: "power2.in", yoyo: true, repeat: 1, immediateRender: false },
+      4.74,
+    );
+    tl.set(r3, { opacity: 1 }, 4.8);
+    tl.fromTo(
+      r3,
+      { scale: 0.2, opacity: 0.9 },
+      { scale: 1.8, opacity: 0, duration: 0.4, ease: "power2.out", stagger: 0.06 },
+      4.8,
+    );
+    tl.to(sheet, { opacity: 0, duration: 0.22, ease: "power2.out" }, 4.9);
+    tl.set(caret, { opacity: 0 }, 4.9);
+    tl.fromTo(
+      calendar,
+      { opacity: 0 },
+      { opacity: 1, duration: 0.7, ease: "power2.out" },
+      5.0,
+    );
+    tl.to(paper, { opacity: 0.15, duration: 0.7, ease: "power2.out" }, 5.0);
+    tl.fromTo(
+      finder,
+      { opacity: 0, x: 80 },
+      { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" },
+      5.55,
+    );
+    tl.to(cursor, { x: 1388, y: 430, duration: 0.5, ease: "power2.inOut" }, 6.15);
+
+    window.__timelines["01-add-a-site"] = tl;
+  </script>
+</template>

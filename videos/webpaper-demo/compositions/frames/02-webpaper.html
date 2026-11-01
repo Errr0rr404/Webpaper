@@ -1,0 +1,132 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Inter";
+      src: url("assets/fonts/Inter-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Inter";
+      src: url("assets/fonts/Inter-Medium.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+      font-display: block;
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: Inter, sans-serif;
+      color: #101020;
+    }
+
+    [id="f02-stage"] {
+      position: absolute;
+      inset: 0;
+    }
+
+    [id="f02-paper"] {
+      position: absolute;
+      inset: 0;
+      background: #f4efe6;
+    }
+
+    [id="f02-lockup"] {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 210px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    [id="f02-icon"] {
+      display: block;
+      width: 168px;
+      height: 168px;
+      border-radius: 38px;
+    }
+
+    [id="f02-name"] {
+      margin-top: 28px;
+      font-size: 88px;
+      font-weight: 400;
+      letter-spacing: -0.028em;
+      line-height: 1;
+    }
+
+    [id="f02-line"] {
+      margin-top: 18px;
+      font-size: 28px;
+      font-weight: 400;
+      letter-spacing: -0.018em;
+      color: #101020b3;
+    }
+  </style>
+
+  <div
+    id="root"
+    data-composition-id="02-webpaper"
+    data-width="1920"
+    data-height="1080"
+  >
+    <div
+      id="f02-stage"
+      class="clip"
+      data-start="0"
+      data-duration="2.2"
+      data-track-index="0"
+    >
+      <div id="f02-paper"></div>
+      <div id="f02-lockup">
+        <img
+          id="f02-icon"
+          src="assets/webpaper-icon.png"
+          width="168"
+          height="168"
+          alt=""
+        >
+        <div id="f02-name">Webpaper</div>
+        <div id="f02-line">Put any website on your desktop.</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const icon = document.getElementById("f02-icon");
+    const name = document.getElementById("f02-name");
+    const line = document.getElementById("f02-line");
+
+    gsap.set([icon, name, line], { opacity: 0 });
+    gsap.set(icon, { scale: 0.96 });
+    gsap.set(name, { y: 12 });
+    gsap.set(line, { y: 10 });
+
+    tl.fromTo(
+      icon,
+      { opacity: 0, scale: 0.96 },
+      { opacity: 1, scale: 1, duration: 0.45, ease: "power3.out" },
+      0.28,
+    );
+    tl.fromTo(
+      name,
+      { opacity: 0, y: 12 },
+      { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" },
+      0.48,
+    );
+    tl.fromTo(
+      line,
+      { opacity: 0, y: 10 },
+      { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" },
+      0.95,
+    );
+
+    window.__timelines["02-webpaper"] = tl;
+  </script>
+</template>

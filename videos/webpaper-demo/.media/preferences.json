@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "preferences": {
+    "destination": {
+      "value": "website-embed",
+      "confirmed_in": [
+        "webpaper-demo"
+      ],
+      "updated_at": "2026-09-19T15:00:17.962Z"
+    },
+    "aspect": {
+      "value": "1920x1080",
+      "confirmed_in": [
+        "webpaper-demo"
+      ],
+      "updated_at": "2026-09-19T15:00:17.999Z"
+    },
+    "language": {
+      "value": "en",
+      "confirmed_in": [
+        "webpaper-demo"
+      ],
+      "updated_at": "2026-09-19T15:00:18.036Z"
+    },
+    "flow": {
+      "value": "automation",
+      "confirmed_in": [
+        "webpaper-demo"
+      ],
+      "updated_at": "2026-09-19T15:00:18.073Z"
+    },
+    "storyboard": {
+      "value": "no",
+      "confirmed_in": [
+        "webpaper-demo"
+      ],
+      "updated_at": "2026-09-19T15:00:18.114Z"
+    },
+    "style_preset.product-launch-video": {
+      "value": "code-editorial",
+      "confirmed_in": [
+        "webpaper-demo"
+      ],
+      "updated_at": "2026-09-19T15:01:03.015Z"
+    }
+  },
+  "sightings": {}
+}

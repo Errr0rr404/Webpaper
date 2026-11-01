@@ -1,0 +1,18 @@
+Webpaper
+Put any website on your Mac desktop.
+
+Webpaper is a menu bar app. Pick a page — a calendar, a dashboard, a photo of the day, or a site you host yourself — and it stays behind your windows. You can keep a list of sites, switch between them, and show a different site on each display.
+
+What it does
+- Show a URL, or a local folder that contains index.html
+- One display, or every display, with an optional site per display
+- Browsing Mode, so you can click, scroll, and sign in
+- Reload on a timer
+- Invert colors, custom CSS, and custom JavaScript
+- Remember scroll position across reloads
+- Turn itself off on battery, and hide on the lock screen
+- Launch at login
+
+Use
+Click the menu bar icon and choose Add Website…. Double-click a site in Websites… to edit it.
+Browsing Mode lets you use the page.
